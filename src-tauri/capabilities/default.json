@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口所需的最小权限集合。窗口控制与翻译请求全部由自定义命令在原生层完成，因此前端不需要 window 或 http 插件权限；opener 仅允许打开三家 Provider 的控制台地址。",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://platform.deepseek.com/*" },
+        { "url": "https://platform.moonshot.cn/*" },
+        { "url": "https://aistudio.google.com/*" }
+      ]
+    }
+  ]
+}
